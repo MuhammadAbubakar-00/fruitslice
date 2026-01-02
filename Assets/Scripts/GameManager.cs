@@ -130,7 +130,7 @@ public class GameManager : MonoBehaviour
             if (inputDetected && raycastManager != null)
             {
                 // Raycast to AR plane at clicked position
-                if (raycastManager.Raycast(inputPosition, hits, TrackableType.PlaneWithinPolygon))
+                if (raycastManager.Raycast(inputPosition, hits, TrackableType.Planes))
                 {
                     Pose hitPose = hits[0].pose;
 
