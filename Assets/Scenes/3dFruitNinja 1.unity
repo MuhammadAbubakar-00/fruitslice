@@ -1596,7 +1596,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1018725431}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.05, y: 0.05, z: 0.05}
   m_ConstrainProportionsScale: 0
@@ -2477,7 +2477,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   blade: {fileID: 835024514}
-  spawnerPrefab: {fileID: 6690045100059075619, guid: 3565a5cc1c2e4a34085b9bdec3e985f9, type: 3}
   scoreText: {fileID: 860532809}
   lifeText: {fileID: 42544277}
   levelText: {fileID: 667550472}
@@ -2488,6 +2487,8 @@ MonoBehaviour:
   mainMenu: {fileID: 695540753}
   gamePlayScreen: {fileID: 1542256268}
   goalText: {fileID: 5340527710311669553}
+  spawnerPrefab: {fileID: 6690045100059075619, guid: 3565a5cc1c2e4a34085b9bdec3e985f9, type: 3}
+  placeIndicator: {fileID: 148900305}
   raycastManager: {fileID: 1993476562}
   planeManager: {fileID: 1993476563}
   arCamera: {fileID: 1479969148}
@@ -3816,7 +3817,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fa17d122634046b4a8e23048891fafc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_RaycastPrefab: {fileID: 8802490666902295595, guid: 278a1aa072ca68747a69f9321921f456, type: 3}
+  m_RaycastPrefab: {fileID: 1018725431}
 --- !u!114 &1993476563
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3829,7 +3830,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e1760703bbd54c04488a8d10600262ab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_PlanePrefab: {fileID: 8802490666902295595, guid: 278a1aa072ca68747a69f9321921f456, type: 3}
+  m_PlanePrefab: {fileID: 8802490666902295595, guid: b7445b6cac14d884ca4e643767b85e5f, type: 3}
   m_DetectionMode: 1
 --- !u!114 &1993476564
 MonoBehaviour:

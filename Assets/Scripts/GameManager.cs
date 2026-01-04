@@ -7,6 +7,7 @@ using UnityEngine.XR.ARFoundation;
 using UnityEngine.XR.ARSubsystems;
 using UnityEngine.SceneManagement;
 using System;
+using Unity.Mathematics;
 
 [DefaultExecutionOrder(-1)]
 public class GameManager : MonoBehaviour
@@ -14,7 +15,7 @@ public class GameManager : MonoBehaviour
     public static GameManager Instance { get; private set; }
 
     [SerializeField] private Blade blade;
-    [SerializeField] private GameObject spawnerPrefab;
+   
     [SerializeField] private Text scoreText;
     [SerializeField] private Text lifeText;
     [SerializeField] private Text levelText;
@@ -24,14 +25,19 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject winGameScreen;
     [SerializeField] private GameObject mainMenu;
     [SerializeField] private GameObject gamePlayScreen;
-     [SerializeField] private Text goalText;
+    [SerializeField] private Text goalText;
 
+   [Header("Place Indicator")]
+ [SerializeField] private GameObject spawnerPrefab;
+ public GameObject placeIndicator;
 
 
 
     [Header("AR Settings")]
     public ARRaycastManager raycastManager;
     public ARPlaneManager planeManager;
+
+    
     public Camera arCamera;
 
     private static List<ARRaycastHit> hits = new List<ARRaycastHit>();
@@ -64,6 +70,7 @@ public class GameManager : MonoBehaviour
     private void Start()
     {
        isPlacingSpawner = true;
+       placeIndicator = GetComponent<PlaceIndicator>().gameObject;
        NewGame();
     }
 
@@ -111,32 +118,37 @@ public class GameManager : MonoBehaviour
         if (isPlacingSpawner && !hasPlacedSpawner)
         {
             bool inputDetected = false;
-            Vector2 inputPosition = Vector2.zero;
+           
 
 #if UNITY_EDITOR || UNITY_STANDALONE
             if (Input.GetMouseButtonDown(0))
             {
                 inputDetected = true;
-                inputPosition = Input.mousePosition;
+                
+            
             }
 #else
             if (Input.touchCount > 0 && Input.GetTouch(0).phase == TouchPhase.Began)
             {
                 inputDetected = true;
-                inputPosition = Input.GetTouch(0).position;
+               
+                
             }
 #endif
 
             if (inputDetected && raycastManager != null)
             {
                 // Raycast to AR plane at clicked position
-                if (raycastManager.Raycast(inputPosition, hits, TrackableType.Planes))
+               var inputPosition = new Vector2(Screen.width / 2, Screen.height / 2);
+        if (raycastManager.Raycast(inputPosition, hits, TrackableType.PlaneWithinPolygon))
                 {
                     Pose hitPose = hits[0].pose;
+                    placeIndicator.transform.SetPositionAndRotation(hitPose.position, hitPose.rotation);
+                   
+                   // hitPose.rotation = inputPosition.rotation;
 
                     // Instantiate spawner prefab at clicked location (only once)
-                    GameObject spawnerObj = Instantiate(spawnerPrefab, hitPose.position, Quaternion.identity);
-                    currentSpawner = spawnerObj.GetComponent<Spawner>();
+                    
                     
                     hasPlacedSpawner = true;
                     isPlacingSpawner = false;
@@ -151,8 +163,17 @@ public class GameManager : MonoBehaviour
                         planeManager.enabled = false;
                     }
                 }
+                
             }
         }
+    }
+
+    public void PlaceSpawner()
+    {
+        GameObject spawnerObj = Instantiate(spawnerPrefab,placeIndicator.transform.position, quaternion.identity);
+        currentSpawner = spawnerObj.GetComponent<Spawner>();
+        
+        
     }
 
     private void ClearScene()
