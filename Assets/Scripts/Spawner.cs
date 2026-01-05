@@ -1,10 +1,13 @@
 using System.Collections;
+using Unity.Mathematics;
+
 using UnityEngine;
 
 public class Spawner : MonoBehaviour
 {
     public GameObject[] fruitPrefabs;
     public GameObject bombPrefab;
+    public GameObject spawnerIndicator;
 
     [Range(0f, 1f)]
     public float bombChance = 0.05f;
@@ -44,23 +47,23 @@ public class Spawner : MonoBehaviour
         while (enabled)
         {
             // Choose fruit or bomb
-            GameObject prefab = Random.value < bombChance
+            GameObject prefab = UnityEngine.Random.value < bombChance
                 ? bombPrefab
-                : fruitPrefabs[Random.Range(0, fruitPrefabs.Length)];
+                : fruitPrefabs[UnityEngine.Random.Range(0, fruitPrefabs.Length)];
 
             Quaternion rotation = Quaternion.Euler(
                 0f,
-                Random.Range(0f, 360f),
-                Random.Range(minAngle, maxAngle)
+                UnityEngine.Random.Range(0f, 360f),
+                UnityEngine.Random.Range(minAngle, maxAngle)
             );
 
             // Spawn at this spawner's position
-            float positionX = Random.Range(minPositionX, maxPositionX);
-            GameObject fruit = Instantiate(prefab, new Vector3(positionX, transform.position.y, transform.position.z), rotation);
+            float positionX = UnityEngine.Random.Range(minPositionX, maxPositionX);
+            GameObject fruit = Instantiate(prefab, new Vector3(spawnerIndicator.transform.position.x + positionX, transform.position.y, spawnerIndicator.transform.position.z ), rotation);
 
            Destroy(fruit, maxLifetime);
 
-            yield return new WaitForSeconds(Random.Range(minSpawnDelay, maxSpawnDelay));
+            yield return new WaitForSeconds(UnityEngine.Random.Range(minSpawnDelay, maxSpawnDelay));
         }
     }
 }   

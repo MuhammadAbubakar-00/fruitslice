@@ -5,9 +5,6 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.XR.ARFoundation;
 using UnityEngine.XR.ARSubsystems;
-using UnityEngine.SceneManagement;
-using System;
-using Unity.Mathematics;
 
 [DefaultExecutionOrder(-1)]
 public class GameManager : MonoBehaviour
@@ -21,23 +18,19 @@ public class GameManager : MonoBehaviour
     [SerializeField] private Text levelText;
     [SerializeField] private Image fadeImage;
     [SerializeField] private GameObject gameOverPanel;
-    [SerializeField] private GameObject gameOverText;
+    public GameObject gameOverText;
     [SerializeField] private GameObject winGameScreen;
     [SerializeField] private GameObject mainMenu;
     [SerializeField] private GameObject gamePlayScreen;
     [SerializeField] private Text goalText;
 
-   [Header("Place Indicator")]
- [SerializeField] private GameObject spawnerPrefab;
- public GameObject placeIndicator;
-
-
+    [Header("Place Indicator")]
+    [SerializeField] private GameObject spawnerPrefab;
+    public GameObject placeIndicator;
 
     [Header("AR Settings")]
     public ARRaycastManager raycastManager;
     public ARPlaneManager planeManager;
-
-    
     public Camera arCamera;
 
     private static List<ARRaycastHit> hits = new List<ARRaycastHit>();
@@ -52,106 +45,95 @@ public class GameManager : MonoBehaviour
     [SerializeField] private ParticleSystem winParticals;
     private void Awake()
     {
-        if (Instance != null) {
+        if (Instance != null)
+        {
             DestroyImmediate(gameObject);
-        } else {
+        }
+        else
+        {
             Instance = this;
         }
+
         isPlacingSpawner = true;
     }
 
     private void OnDestroy()
     {
-        if (Instance == this) {
+        if (Instance == this)
+        {
             Instance = null;
         }
     }
 
     private void Start()
     {
-       isPlacingSpawner = true;
-       placeIndicator = GetComponent<PlaceIndicator>().gameObject;
-       NewGame();
+        isPlacingSpawner = true;
+        NewGame();
     }
 
     public void NewGame()
     {
         Time.timeScale = 1f;
-
         ClearScene();
-        
-        
 
         // Reset spawner placement state
         hasPlacedSpawner = false;
-       
         currentSpawner = null;
 
         blade.enabled = true;
 
         score = 0;
         scoreText.text = score.ToString();
-        lifeText.text = "5";
         life = 5;
+        lifeText.text = life.ToString();
 
         goalText.text = "Goal = " + (score + "/" + winScore).ToString();
 
-       
-
         gameOverPanel.SetActive(false);
         winGameScreen.SetActive(false);
-      
-      
-       // Destroy(goalScreen,3f);
-        Destroy(currentSpawner.gameObject);
-        currentSpawner = null;
     }
 
     private void Update()
     {
         goalText.text = (score + "/" + winScore).ToString();
+
         if (score >= winScore)
         {
             WinGame();
         }
+
         // Handle spawner placement - wait for user click
         if (isPlacingSpawner && !hasPlacedSpawner)
         {
             bool inputDetected = false;
-           
 
 #if UNITY_EDITOR || UNITY_STANDALONE
             if (Input.GetMouseButtonDown(0))
             {
                 inputDetected = true;
-                
-            
             }
 #else
             if (Input.touchCount > 0 && Input.GetTouch(0).phase == TouchPhase.Began)
             {
                 inputDetected = true;
-               
-                
             }
 #endif
 
             if (inputDetected && raycastManager != null)
             {
                 // Raycast to AR plane at clicked position
-               var inputPosition = new Vector2(Screen.width / 2, Screen.height / 2);
-        if (raycastManager.Raycast(inputPosition, hits, TrackableType.PlaneWithinPolygon))
+                var inputPosition = new Vector2(Screen.width / 2, Screen.height / 2);
+                if (raycastManager.Raycast(inputPosition, hits, TrackableType.PlaneWithinPolygon))
                 {
                     Pose hitPose = hits[0].pose;
                     placeIndicator.transform.SetPositionAndRotation(hitPose.position, hitPose.rotation);
-                   
-                   // hitPose.rotation = inputPosition.rotation;
 
                     // Instantiate spawner prefab at clicked location (only once)
-                    
-                    
+                    PlaceSpawner();
+
                     hasPlacedSpawner = true;
                     isPlacingSpawner = false;
+                    placeIndicator.SetActive(false);
 
                     // Hide plane visuals if plane manager exists
                     if (planeManager != null)
@@ -160,20 +142,18 @@ public class GameManager : MonoBehaviour
                         {
                             plane.gameObject.SetActive(false);
                         }
+
                         planeManager.enabled = false;
                     }
                 }
-                
             }
         }
     }
 
     public void PlaceSpawner()
     {
-        GameObject spawnerObj = Instantiate(spawnerPrefab,placeIndicator.transform.position, quaternion.identity);
+        GameObject spawnerObj = Instantiate(spawnerPrefab, placeIndicator.transform.position, placeIndicator.transform.rotation);
         currentSpawner = spawnerObj.GetComponent<Spawner>();
-        
-        
     }
 
     private void ClearScene()
@@ -181,13 +161,14 @@ public class GameManager : MonoBehaviour
         Fruit[] fruits = FindObjectsOfType<Fruit>();
         gameOverText.SetActive(false);
 
-        foreach (Fruit fruit in fruits) {
+        foreach (Fruit fruit in fruits)
+        {
             Destroy(fruit.gameObject);
         }
 
         Bomb[] bombs = FindObjectsOfType<Bomb>();
-
-        foreach (Bomb bomb in bombs) {
+        foreach (Bomb bomb in bombs)
+        {
             Destroy(bomb.gameObject);
         }
 
@@ -197,7 +178,6 @@ public class GameManager : MonoBehaviour
             Destroy(currentSpawner.gameObject);
             currentSpawner = null;
         }
-       
     }
 
     public void IncreaseScore(int points)
@@ -217,13 +197,15 @@ public class GameManager : MonoBehaviour
     public void Explode()
     {
         blade.enabled = false;
+        Time.timeScale = 0f;
         
         if (currentSpawner != null)
         {
             currentSpawner.enabled = false;
         }
+        gameOverPanel.SetActive(true);
 
-        StartCoroutine(ExplodeSequence());
+        //StartCoroutine(ExplodeSequence());
     }
 
     private IEnumerator ExplodeSequence()
@@ -236,7 +218,7 @@ public class GameManager : MonoBehaviour
         {
             float t = Mathf.Clamp01(elapsed / duration);
             fadeImage.color = Color.Lerp(Color.clear, Color.black, t);
-           gameOverText.SetActive(true);
+          // 
             Time.timeScale = 1f - t;
             elapsed += Time.unscaledDeltaTime;
 
@@ -254,7 +236,7 @@ public class GameManager : MonoBehaviour
         {
             float t = Mathf.Clamp01(elapsed / duration);
             fadeImage.color = Color.Lerp(Color.black, Color.clear, t);
-            gameOverText.SetActive(false);
+            //gameOverText.SetActive(false);
             elapsed += Time.unscaledDeltaTime;
 
             yield return null;
@@ -274,18 +256,14 @@ public class GameManager : MonoBehaviour
     }
     public void WinGame()
     {
-        
-            winGameScreen.SetActive(true);
-            
-            winParticals.Play();
-              ClearScene();
-            
-
+        winGameScreen.SetActive(true);
+        winParticals.Play();
+        ClearScene();
     }
     public void NextLevel()
     {
-        
         SpawnerValues();
+
         score = 0;
         scoreText.text = score.ToString();
         winScore += 10;
@@ -293,36 +271,33 @@ public class GameManager : MonoBehaviour
         //life = 3;
         lifeText.text = life.ToString();
         goalText.text = "Goal = " + (score + "/" + winScore).ToString();
+
         if (life <= 3)
         {
             life = 3;
-            lifeText.text = life.ToString();            
+            lifeText.text = life.ToString();
         }
+
         levelNo++;
         levelText.text = "LEVEL " + levelNo.ToString();
         winGameScreen.SetActive(false);
         ClearScene();
-         
-        
-
     }
     private void SpawnerValues()
     {
-        if(levelNo >= 2)
+        if (levelNo >= 2)
         {
             if (currentSpawner != null)
             {
-                
                 currentSpawner.minSpawnDelay -= 0.4f;
                 currentSpawner.maxSpawnDelay -= 0.4f;
                 currentSpawner.bombChance += 0.05f;
             }
         }
-              
     }
     public void restartgame()
     {
-       Explode();
+        StartCoroutine(ExplodeSequence());
     }
 
     public void Playgame()
@@ -343,10 +318,5 @@ public class GameManager : MonoBehaviour
         gamePlayScreen.SetActive(false);
         ClearScene();
     }
-
-
-
-
-
 
 }

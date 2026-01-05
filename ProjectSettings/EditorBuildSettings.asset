@@ -5,9 +5,12 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/3dFruitNinja.unity
     guid: f0c1b7d2fbdd6c14cb5f22d956f28ea8
+  - enabled: 1
+    path: Assets/Scenes/3dFruitNinja 1.unity
+    guid: c368bd0404c1321469a48f73fab51627
   m_configObjects:
     UnityEditor.XR.ARCore.ARCoreSettings: {fileID: 11400000, guid: 3963fbdc0b98c3b48bf1a4fc92844225, type: 2}
     com.unity.xr.arfoundation.simulation_settings: {fileID: 11400000, guid: 564744c866ff08040891458a8d1db0c1, type: 2}

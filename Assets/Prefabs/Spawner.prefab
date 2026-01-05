@@ -28,9 +28,9 @@ Transform:
   m_GameObject: {fileID: 1020103470962965650}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -1, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.13, y: 0.13, z: 0.13}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 865807673606074404}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -200,7 +200,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 3, z: 0}
-  m_LocalScale: {x: 4.8375, y: 0.050001, z: 1.7062}
+  m_LocalScale: {x: 0.4, y: 0.4, z: 0.4}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 865807673606074404}
@@ -227,13 +227,14 @@ MonoBehaviour:
   - {fileID: 7724874890784190219, guid: 45ec8a11d14996d4b9eafd2e11b514a4, type: 3}
   - {fileID: 7088114678968728639, guid: 9984931245fda18428e7633182f0a9df, type: 3}
   bombPrefab: {fileID: 502755466114576495, guid: d99c48bb415f49e47980e58f71e639bb, type: 3}
+  spawnerIndicator: {fileID: 6690045100059075619}
   bombChance: 0.05
   minSpawnDelay: 1
   maxSpawnDelay: 2
-  minPositionX: -0.15
-  maxPositionX: 0.15
-  minAngle: -15
-  maxAngle: 15
+  minPositionX: -0.3
+  maxPositionX: 0.3
+  minAngle: -5
+  maxAngle: 5
   maxLifetime: 10
 --- !u!23 &1570453870186219433
 MeshRenderer:

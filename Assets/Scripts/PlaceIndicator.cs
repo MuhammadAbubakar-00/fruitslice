@@ -6,10 +6,10 @@ using UnityEngine.XR.ARSubsystems;
 
 public class PlaceIndicator : MonoBehaviour
 {
-    private ARRaycastManager raycastManager;
-    
+    private ARRaycastManager raycastManager;   
     private GameObject indicator;
     static List<ARRaycastHit> hits = new List<ARRaycastHit>();
+    
 
     // Start is called before the first frame update
     void Start()
