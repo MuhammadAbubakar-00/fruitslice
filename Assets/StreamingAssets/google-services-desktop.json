@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "891449069250",
+    "project_id": "arplay-3c48a",
+    "storage_bucket": "arplay-3c48a.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:891449069250:android:229d118cbd0ae3d1df355b",
+        "android_client_info": {
+          "package_name": "com.ArPlay.fruitslice"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "891449069250-ivsemrg3t0quhmsu5u5c2ulisdr7i1fk.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBesuPMJnjDHEZJPLQWCQd18jMmIXzh2YE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "891449069250-ivsemrg3t0quhmsu5u5c2ulisdr7i1fk.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

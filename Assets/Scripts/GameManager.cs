@@ -319,4 +319,9 @@ public class GameManager : MonoBehaviour
         ClearScene();
     }
 
+    // public void SignOutUser()
+    // {
+    //     FirebaseAuthManager.Instance.SignOutUser();
+    // }
+
 }

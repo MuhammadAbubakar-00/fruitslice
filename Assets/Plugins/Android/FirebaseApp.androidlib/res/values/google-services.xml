@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:keep="@string/gcm_defaultSenderId,@string/google_storage_bucket,@string/project_id,@string/google_api_key,@string/google_crash_reporting_api_key,@string/google_app_id,@string/default_web_client_id">
+  <string name="gcm_defaultSenderId" translatable="false">891449069250</string>
+  <string name="google_storage_bucket" translatable="false">arplay-3c48a.firebasestorage.app</string>
+  <string name="project_id" translatable="false">arplay-3c48a</string>
+  <string name="google_api_key" translatable="false">AIzaSyBesuPMJnjDHEZJPLQWCQd18jMmIXzh2YE</string>
+  <string name="google_crash_reporting_api_key" translatable="false">AIzaSyBesuPMJnjDHEZJPLQWCQd18jMmIXzh2YE</string>
+  <string name="google_app_id" translatable="false">1:891449069250:android:229d118cbd0ae3d1df355b</string>
+  <string name="default_web_client_id" translatable="false">891449069250-ivsemrg3t0quhmsu5u5c2ulisdr7i1fk.apps.googleusercontent.com</string>
+</resources>

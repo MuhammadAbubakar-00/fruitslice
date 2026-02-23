@@ -9,6 +9,12 @@ EditorBuildSettings:
     path: Assets/Scenes/3dFruitNinja.unity
     guid: f0c1b7d2fbdd6c14cb5f22d956f28ea8
   - enabled: 1
+    path: Assets/Scenes/UserAuthentication.unity
+    guid: 3b52f27c77e6cdd478815a6fd60e0884
+  - enabled: 1
+    path: Assets/Scenes/User Dashboard.unity
+    guid: 1beb4c6d8f358c54fa63c9a63cbbc943
+  - enabled: 1
     path: Assets/Scenes/3dFruitNinja 1.unity
     guid: c368bd0404c1321469a48f73fab51627
   m_configObjects:
